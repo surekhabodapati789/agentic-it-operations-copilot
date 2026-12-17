@@ -1,0 +1,26 @@
+[
+  {
+    "service": "payment-service",
+    "status": "DEGRADED",
+    "cpu_usage": 85,
+    "memory_usage": 78,
+    "latency_ms": 3500,
+    "error_rate": 12.5
+  },
+  {
+    "service": "auth-service",
+    "status": "HEALTHY",
+    "cpu_usage": 25,
+    "memory_usage": 40,
+    "latency_ms": 120,
+    "error_rate": 0.1
+  },
+  {
+    "service": "order-service",
+    "status": "DEGRADED",
+    "cpu_usage": 65,
+    "memory_usage": 58,
+    "latency_ms": 5200,
+    "error_rate": 8.2
+  }
+]

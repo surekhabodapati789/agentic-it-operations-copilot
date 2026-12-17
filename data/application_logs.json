@@ -1,0 +1,38 @@
+[
+  {
+    "timestamp": "2026-12-17T10:00:00Z",
+    "service": "payment-service",
+    "level": "INFO",
+    "message": "Payment request received"
+  },
+  {
+    "timestamp": "2026-12-17T10:01:00Z",
+    "service": "payment-service",
+    "level": "WARNING",
+    "message": "Database connection latency exceeded 3000ms"
+  },
+  {
+    "timestamp": "2026-12-17T10:02:00Z",
+    "service": "payment-service",
+    "level": "ERROR",
+    "message": "Database connection pool exhausted"
+  },
+  {
+    "timestamp": "2026-12-17T10:03:00Z",
+    "service": "auth-service",
+    "level": "INFO",
+    "message": "User authentication successful"
+  },
+  {
+    "timestamp": "2026-12-17T10:04:00Z",
+    "service": "order-service",
+    "level": "ERROR",
+    "message": "Payment service request timed out"
+  },
+  {
+    "timestamp": "2026-12-17T10:05:00Z",
+    "service": "order-service",
+    "level": "WARNING",
+    "message": "Order processing delayed"
+  }
+]

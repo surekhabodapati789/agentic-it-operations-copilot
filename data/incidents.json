@@ -1,0 +1,18 @@
+[
+  {
+    "incident_id": "INC001",
+    "title": "Payment processing failure",
+    "service": "payment-service",
+    "priority": "P1",
+    "status": "OPEN",
+    "description": "Customers are experiencing payment failures."
+  },
+  {
+    "incident_id": "INC002",
+    "title": "Order processing delay",
+    "service": "order-service",
+    "priority": "P2",
+    "status": "OPEN",
+    "description": "Orders are taking longer than expected."
+  }
+]
