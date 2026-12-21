@@ -7,6 +7,15 @@ from app.schemas import (
     HealthResponse,
     IncidentResponse
 )
+import httpx
+from fastapi import HTTPException
+from app.llm_service import generate_response
+from app.schemas import ChatRequest, ChatResponse
+from app.tool_service import investigate
+from app.schemas import InvestigationResponse
+from app.multi_tool_service import investigate_multi
+from app.agent_graph import run_agent
+
 
 app = FastAPI(
     title="Agentic IT Operations Copilot",
@@ -65,3 +74,59 @@ def retrieve_incidents(incident_id: str | None = None):
         "total": len(incidents),
         "incidents": incidents
     }
+
+
+@app.post("/chat", response_model=ChatResponse)
+def chat(request: ChatRequest):
+
+    try:
+        answer = generate_response(request.question)
+
+        return {"answer": answer}
+
+    except httpx.HTTPError:
+        raise HTTPException(
+            status_code=503,
+            detail="Ollama LLM service is unavailable"
+        )
+
+
+@app.post(
+    "/investigate",
+    response_model=InvestigationResponse
+)
+def investigate_incident(request: ChatRequest):
+
+    try:
+        return investigate(request.question)
+
+    except httpx.HTTPError:
+        raise HTTPException(
+            status_code=503,
+            detail="LLM service is unavailable"
+        )
+
+@app.post("/investigate/multi")
+def multi_investigation(request: ChatRequest):
+
+    try:
+        return investigate_multi(request.question)
+
+    except (httpx.HTTPError, RuntimeError):
+        raise HTTPException(
+            status_code=503,
+            detail="Investigation service unavailable"
+        )
+
+
+@app.post("/agent")
+def execute_agent(request: ChatRequest):
+
+    try:
+        return run_agent(request.question)
+
+    except (httpx.HTTPError, RuntimeError):
+        raise HTTPException(
+            status_code=503,
+            detail="Agent execution failed"
+        )

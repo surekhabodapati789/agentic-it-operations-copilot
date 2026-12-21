@@ -4,3 +4,5 @@ pydantic
 python-dotenv
 httpx
 pytest
+mcp>=2,<3
+qdrant-client

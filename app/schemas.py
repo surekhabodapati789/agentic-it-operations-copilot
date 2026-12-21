@@ -39,3 +39,17 @@ class Incident(BaseModel):
 class IncidentResponse(BaseModel):
     total: int
     incidents: list[Incident]
+
+
+class ChatRequest(BaseModel):
+    question: str
+
+
+class ChatResponse(BaseModel):
+    answer: str
+
+
+class InvestigationResponse(BaseModel):
+    answer: str
+    tools_used: list[str]
+    evidence: list[LogEntry]
